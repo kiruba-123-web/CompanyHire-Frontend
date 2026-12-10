@@ -326,7 +326,7 @@ function ManageJobs() {
     onChange={handleChange}
     required
     rows={70}
-    maxLength={5000}
+    // maxLength={5000}
     className="w-full rounded-lg border p-3 min-h-[250px] resize-y"
     placeholder="Enter job responsibilities and requirements..."
   />
