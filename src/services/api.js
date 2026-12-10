@@ -2,10 +2,17 @@
 import axios from "axios";
 
 const api = axios.create({
-baseURL: "https://companyhire-backend.onrender.com",
+  baseURL: "https://companyhire-backend.onrender.com",
 });
 
 api.interceptors.request.use((config) => {
+
+  // Do not attach an old token to login requests
+  if (config.url?.includes("/user/login")) {
+    delete config.headers.Authorization;
+    return config;
+  }
+
   const savedUser = localStorage.getItem("companyhire_user");
 
   if (savedUser) {
@@ -16,7 +23,7 @@ api.interceptors.request.use((config) => {
     }
   }
 
-  // Let the browser set multipart Content-Type and boundary
+  // Handle resume uploads
   if (config.data instanceof FormData) {
     delete config.headers["Content-Type"];
   }
