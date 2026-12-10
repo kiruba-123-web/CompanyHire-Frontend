@@ -316,17 +316,24 @@ function ManageJobs() {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-2 block text-sm font-medium">Job Description</label>
-                  <textarea
-                    name="description"
-                    value={form.description}
-                    onChange={handleChange}
-                    required
-                    rows="5"
-                    className="w-full rounded-lg border p-3"
-                    placeholder="Enter job responsibilities and requirements..."
-                  />
-                </div>
+  <label className="mb-2 block text-sm font-medium">
+    Job Description
+  </label>
+
+  <textarea
+    name="description"
+    value={form.description}
+    onChange={handleChange}
+    required
+    rows={20}
+    maxLength={5000}
+    className="w-full rounded-lg border p-3 min-h-[250px] resize-y"
+    placeholder="Enter job responsibilities and requirements..."
+  />
+  <p className="mt-1 text-xs text-gray-500">
+    Maximum 5000 characters.
+  </p>
+</div>
 
               </div>
 
