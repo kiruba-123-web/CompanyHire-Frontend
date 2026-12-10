@@ -325,7 +325,7 @@ function ManageJobs() {
     value={form.description}
     onChange={handleChange}
     required
-    rows={20}
+    rows={70}
     maxLength={5000}
     className="w-full rounded-lg border p-3 min-h-[250px] resize-y"
     placeholder="Enter job responsibilities and requirements..."
